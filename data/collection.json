@@ -7,7 +7,7 @@
     "x": "levinlevin__"
   },
   "wallets": {},
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "works": [
     {
       "status": "owned",
@@ -213,6 +213,43 @@
         "newRow": false,
         "room": ""
       }
+    },
+    {
+      "status": "owned",
+      "id": "ethereum:0x0a4d88f00bf024ade1f74a172a052812d4fedd04:6",
+      "chain": "ethereum",
+      "contract": "0x0a4d88f00bf024ade1f74a172a052812d4fedd04",
+      "tokenId": "6",
+      "title": "My Hero in Glasses",
+      "collection": "In Colored Pencils",
+      "artist": null,
+      "description": "Everyone has someone who makes life more beautiful, not through extraordinary gestures, but simply through their presence.\n\nSomeone you could spend hours watching and listening to, whose presence makes even the most ordinary moments feel special.\n\nSometimes, our greatest heroes are found right in the heart of our everyday lives.",
+      "editions": 1,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-11-18",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0x0a4d88f00bf024ade1f74a172a052812d4fedd04/6"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0x0a4d88f00bf024ade1f74a172a052812d4fedd04/6"
+        ]
+      ],
+      "media": {
+        "src": "media/e853aa5b3b87.webp",
+        "w": 1150,
+        "h": 1600,
+        "thumb": "media/thumb/e853aa5b3b87.webp",
+        "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoOABQAPu1iqU2ppaQiMAgBMB2JZAC06BnN9M25CRwm9AAAzjFKy4SuriGB1Bfb9D+r27QzeZY1tERya2p+cKFf302/2MUmeHrP5NxG0hwA64eIS+IGaFpiPipzQSduVRpQAA=="
+      },
+      "motion": null,
+      "original": "ipfs://bafybeicghb4swn6s5j6wnkoxtu3qxhmra2j7qxrut5ydrshz2hhxuqwfri/media",
+      "museum": null,
+      "arrival": true
     },
     {
       "status": "owned",
@@ -425,6 +462,43 @@
         "newRow": false,
         "room": ""
       }
+    },
+    {
+      "status": "owned",
+      "id": "ethereum:0xd6cabb640f78af92a0568f2a27c267396e19707a:1",
+      "chain": "ethereum",
+      "contract": "0xd6cabb640f78af92a0568f2a27c267396e19707a",
+      "tokenId": "1",
+      "title": "Portrait of a Woman in 2026",
+      "collection": "The Editions Collection",
+      "artist": null,
+      "description": "A disheveled portrait of hope. Amber Vittoria’s abstracted work draws on her relationship to motherhood, emotion and identity. This ongoing collection comprises several physical works from Amber’s personal archive, listed as NFT editions ranging in pricing and edition size. This artwork listed is indeed authentic, created by, and copyright to artist Amber Vittoria; the purchase of this NFT is a purchase of the asset, not of the copyright.",
+      "editions": null,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-11-17",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0xd6cabb640f78af92a0568f2a27c267396e19707a/1"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0xd6cabb640f78af92a0568f2a27c267396e19707a/1"
+        ]
+      ],
+      "media": {
+        "src": "media/58d06e27f6bf.webp",
+        "w": 1168,
+        "h": 1600,
+        "thumb": "media/thumb/58d06e27f6bf.webp",
+        "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQAwCdASoPABQAPu1iqU2ppaOiMAgBMB2JZ12ATsyTlk79VpjwAP7vbS0UKs2hEAnHN30g6nngqLzbwLzYD7wS3N3fgpisqHoJRVhLceisDKInZG9A+wzWePaxbzy8kAA="
+      },
+      "motion": null,
+      "original": "ipfs://bafybeifnvmrdwwcvlvlxelwu2t5sj7nx3qarjbjunyq37uucwen3zxmuvm/media",
+      "museum": null,
+      "arrival": true
     },
     {
       "status": "owned",
@@ -688,7 +762,7 @@
       "collection": null,
       "artist": "PAMILO CEIRONE®",
       "description": "Hello to the whole Tezos community. This is my 1,000th NFT and I wanted to personally thank every single person sitting at a computer, wherever they may be in the world, for ever having collected one of my drawings or animations. Perhaps you don’t realise what that means to an artist whose only wish is to keep drawing.\nWith lots of love, this is PAMILO CEIRONE, sending my regards from Argentina.\n-\n6 Frames \nGIF Animation\nPAM! PAM!\nNovember, 2026.",
-      "editions": 21,
+      "editions": 23,
       "owned": 1,
       "minted": "2026-11-04",
       "acquired": "2026-11-05",
