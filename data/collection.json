@@ -7,8 +7,45 @@
     "x": "levinlevin__"
   },
   "wallets": {},
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "works": [
+    {
+      "status": "owned",
+      "id": "ethereum:0x77914ef875f016664033dba79d896644a0d83e20:1",
+      "chain": "ethereum",
+      "contract": "0x77914ef875f016664033dba79d896644a0d83e20",
+      "tokenId": "1",
+      "title": "Grovekeeper",
+      "collection": "Dōrvath :: The Monuments",
+      "artist": null,
+      "description": "Grovekeeper is a forest that learned to breathe. It has stood over the path since before anyone walked it, and the orange lights on its back glow a little warmer for every traveller who stops to rest.",
+      "editions": null,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-11-25",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0x77914ef875f016664033dba79d896644a0d83e20/1"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0x77914ef875f016664033dba79d896644a0d83e20/1"
+        ]
+      ],
+      "media": {
+        "src": "media/35e7a934ec8a.webp",
+        "w": 1228,
+        "h": 1600,
+        "thumb": "media/thumb/35e7a934ec8a.webp",
+        "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoPABQAPu1iqU2ppaOiMAgBMB2JYgCw7Bc8VPvsbxlHpDDOQAD+7qFWynBlxHRD9yJR4wRqR9fek20A71Qp2p9DItEBFkk1lACkt4vvghbmGGDX72bT9RpYtC35dxqm+aMrnzHl08znDGxSfqJXwVB/Gk8S67vtZlD8eNSknHAdx8f4+r0bd9wfAAA="
+      },
+      "motion": null,
+      "original": "ipfs://bafybeiftawtuqupqz4fkn4yderz45byo4ygh5q3qaprfsmysdgwddebmdy/media",
+      "museum": null,
+      "arrival": true
+    },
     {
       "status": "owned",
       "id": "ethereum:0xf02038213677e852ca9c0f734ef9b313756b998c:5",
