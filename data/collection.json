@@ -7,8 +7,45 @@
     "x": "levinlevin__"
   },
   "wallets": {},
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "works": [
+    {
+      "status": "owned",
+      "id": "ethereum:0x834bfa272cbf2690190faeac8f8f353642b1d96a:2",
+      "chain": "ethereum",
+      "contract": "0x834bfa272cbf2690190faeac8f8f353642b1d96a",
+      "tokenId": "2",
+      "title": "Wings of Freedom",
+      "collection": "MUHJU RELICS",
+      "artist": null,
+      "description": "Muhju began Wings of Freedom with a blank file and one question: what does freedom really mean? For over five years, crypto has given him room to find it through art, and this piece holds a moment of that space with the people who touched him. Built beside his day job as an architect through late nights of doubt and devotion, the work carries the motto \"ex nihilo ad gloriam\", from nothing to glory. Whether it speaks of breaking free or holding onto humanity, he leaves the answer to each viewer.",
+      "editions": null,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-12-07",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0x834bfa272cbf2690190faeac8f8f353642b1d96a/2"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0x834bfa272cbf2690190faeac8f8f353642b1d96a/2"
+        ]
+      ],
+      "media": {
+        "src": "media/060b40554022.webp",
+        "w": 900,
+        "h": 1600,
+        "thumb": "media/thumb/060b40554022.webp",
+        "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoLABQAPu1iqU2ppaOiMAgBMB2JQBOgBFFPbFtgUbOzemMPAAD+woW15XRSuy6sMODZfugjUB/Q2DmrxM3yWj51XlVlthdxCm830saF/q4YGo6hbzhKbpYfs4MW7iKWYB2jOw7ss64tOGX2SZiwIQ55eeFbw2GqCu+nIAAA"
+      },
+      "motion": null,
+      "original": "ipfs://bafybeiftpm7raa43cxzxsua3viwiy6yuzd5fmjhrhzhyvreyr4d2fy2jeu/media",
+      "museum": null,
+      "arrival": true
+    },
     {
       "status": "owned",
       "id": "ethereum:0x77914ef875f016664033dba79d896644a0d83e20:1",
