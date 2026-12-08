@@ -7,8 +7,47 @@
     "x": "levinlevin__"
   },
   "wallets": {},
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "works": [
+    {
+      "status": "owned",
+      "id": "ethereum:0xae808af6fb549201eefd7afa70c716612bc38379:2",
+      "chain": "ethereum",
+      "contract": "0xae808af6fb549201eefd7afa70c716612bc38379",
+      "tokenId": "2",
+      "title": "SPECTRAL SALVO RAW",
+      "collection": "Spectra",
+      "artist": null,
+      "description": "Fireworks with nothing between the mathematics and the pixel.\n\nA 270×270 framebuffer of palette indices: eight spectral colours, white, grey and dim. There is no blending, no anti-aliasing and no soft edge anywhere. Every line is drawn the way early computers drew lines, one integer step at a time, and every curve comes from a 256-entry sine table.\n\nBursts fire in a salvo: roses r = cos(kθ), Lissajous figures, XOR fields, glyph spirals, spokes and a rotating hypercube wireframe. Each burst blooms, holds and fades. Its formula is printed beside it, a live listing on the left logs every shot, and the sine table scrolls along the bottom in hex. The machine shows its working.\n\nEach frame is a pure function of its frame number. Frame 720 is frame 0, so the salvo never ends.\n\n270 × 270 · 12-colour palette · 720 frames · 60 fps · integer-only · 2160 × 2160 (×8)\n\nSPECTRA, by Tù.úk'z.",
+      "editions": 1,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-12-08",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0xae808af6fb549201eefd7afa70c716612bc38379/2"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0xae808af6fb549201eefd7afa70c716612bc38379/2"
+        ]
+      ],
+      "media": {
+        "src": "media/1b9385a9a6bf.webp",
+        "w": 1600,
+        "h": 1600,
+        "thumb": "media/thumb/1b9385a9a6bf.webp",
+        "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoUABQAPu1urlIppiQiqAgBMB2JZwAAKdENNONhuGIJvwAA/vED93+t2Y3DRDK/KnkWhjdcavhiyJF6VUrrlMvCIcvkcibAAAA="
+      },
+      "motion": {
+        "src": "media/1b9385a9a6bf.mp4"
+      },
+      "original": "https://arweave.net/kovlKZv7_5WX2-rDpzBQ5LML3Bx_A6YabYGNTS5RzJ0",
+      "museum": null,
+      "arrival": true
+    },
     {
       "status": "owned",
       "id": "ethereum:0x834bfa272cbf2690190faeac8f8f353642b1d96a:2",
