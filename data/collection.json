@@ -7,8 +7,84 @@
     "x": "levinlevin__"
   },
   "wallets": {},
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "works": [
+    {
+      "status": "owned",
+      "id": "ethereum:0x6d1fa33eaee56dfe470c3da88311686ae4aeccb4:4",
+      "chain": "ethereum",
+      "contract": "0x6d1fa33eaee56dfe470c3da88311686ae4aeccb4",
+      "tokenId": "4",
+      "title": "Invader",
+      "collection": "Kairos",
+      "artist": null,
+      "description": "I go in knowing it will cost me dearly. There are losses I still weep for as I move. I wanted to close Kairos with an advance that mirrors the collection’s first gesture. At the beginning, I returned to an earlier image to recognize who I had been. Now the movement reverses. Whichever way I turn, I have to keep going, even when I’m afraid. There is still more of me ahead",
+      "editions": 1,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-12-09",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0x6d1fa33eaee56dfe470c3da88311686ae4aeccb4/4"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0x6d1fa33eaee56dfe470c3da88311686ae4aeccb4/4"
+        ]
+      ],
+      "media": {
+        "src": "media/f03860a8825c.webp",
+        "w": 1600,
+        "h": 900,
+        "thumb": "media/thumb/f03860a8825c.webp",
+        "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoUAAsAPu1kqU2ppaOiMAgBMB2JbACdMoR3AB07deKg3ChwgAD4taodKUAsUlc2rGT3QKsoigpapvyC6t/kQUM0jm+Mf9wTgBjQZo8W4YvzHY5+ZYS1/cs62t20BunvtWB1wAAA"
+      },
+      "motion": null,
+      "original": "ipfs://bafybeib5anpjmtkbhblgwcdfysezqhlnvqsnrvjs7yitsdx5gloy6edbfi/media",
+      "museum": null,
+      "arrival": true
+    },
+    {
+      "status": "owned",
+      "id": "ethereum:0xae808af6fb549201eefd7afa70c716612bc38379:1",
+      "chain": "ethereum",
+      "contract": "0xae808af6fb549201eefd7afa70c716612bc38379",
+      "tokenId": "1",
+      "title": "SELF-READING MEMORY",
+      "collection": "Spectra",
+      "artist": null,
+      "description": "A memory that reads itself.\n\nThe image is one block of memory, 180×180 cells of 3 bits each, so every cell holds a single number from 0 to 7. Each frame is computed only from the frame before it. Nothing comes from outside: no randomness, no input, no image, only integer arithmetic.\n\nThe picture is a stack of machines reading one another. An octal dump reads the seed. A bit view spells that dump out in ones and zeros. A register file re-reads it with the wrong strides and the wrong pixel formats. A ring register at the top reads the registers back, so the bottom of the image feeds the top and the memory closes into a loop.\n\nOver sixteen seconds the memory comes online band by band. It reads itself, misreads itself and corrupts itself, and colour spreads through the dump as errors. Then a garbage collector sweeps from bottom to top and returns everything to the seed. The last frame leads exactly into the first, so the machine runs forever without repeating anything it didn't compute.\n\nGlitch here is not added from outside. It's what happens when a memory reads itself.\n\n180 × 180 cells · 3-bit palette · 480 frames · 30 fps · deterministic, integer-only · 2160 × 2160 (×12)\n\nFirst work of SPECTRA, by Tù.úk'z.",
+      "editions": 1,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-12-09",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0xae808af6fb549201eefd7afa70c716612bc38379/1"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0xae808af6fb549201eefd7afa70c716612bc38379/1"
+        ]
+      ],
+      "media": {
+        "src": "media/e8225c928bc4.webp",
+        "w": 1600,
+        "h": 1600,
+        "thumb": "media/thumb/e8225c928bc4.webp",
+        "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoUABQAPu1orlCppaQiqAqpMB2JQBBcoIvmyxmi2i+YoFl6DAAA/u7h0rEJfkfnRncqVmYQD/RcNYdExc5ZIo+i89M5qkvBAx45QSEHYlYTenGbVGFBmR9r7kRDcjUwd7A80YhLmxoW0vxdXtTUZj4qHmX1BcEfQAA="
+      },
+      "motion": {
+        "src": "media/e8225c928bc4.mp4"
+      },
+      "original": "https://arweave.net/M68102acR-19EA0GErdnQ6nmfVm5TE5JMf8TFpno0SY",
+      "museum": null,
+      "arrival": true
+    },
     {
       "status": "owned",
       "id": "ethereum:0xae808af6fb549201eefd7afa70c716612bc38379:2",
