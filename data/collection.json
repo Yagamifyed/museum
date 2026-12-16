@@ -7,8 +7,84 @@
     "x": "levinlevin__"
   },
   "wallets": {},
-  "updated": "2026-12-09",
+  "updated": "2026-12-16",
   "works": [
+    {
+      "status": "owned",
+      "id": "ethereum:0x193bd13b95b24432f9945a3e1bff75c1a208580c:5",
+      "chain": "ethereum",
+      "contract": "0x193bd13b95b24432f9945a3e1bff75c1a208580c",
+      "tokenId": "5",
+      "title": "Everything will come to an end",
+      "collection": "DIMORPHOUS DISPLAY",
+      "artist": null,
+      "description": "I'm edging closer, it's way too real.\nUsually they've got you covered all over. Lack of composure, I'm walking over. What will I do?\n\nI never had a chance to \n\n\n\n- Digital mixed media",
+      "editions": null,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-12-16",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0x193bd13b95b24432f9945a3e1bff75c1a208580c/5"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0x193bd13b95b24432f9945a3e1bff75c1a208580c/5"
+        ]
+      ],
+      "media": {
+        "src": "media/72adcca3f8ed.webp",
+        "w": 1600,
+        "h": 1066,
+        "thumb": "media/thumb/72adcca3f8ed.webp",
+        "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JQBUeg3H6c6gCkyMIAAD6nl/+t6qGJ+6zn9ZC4s+FUByrN5xP6yKgi2YmPzzFJBsHwgDcfZosES2T+RD82fba8i09aIWk+g/15QZs0HD5IZ82kLAAIa0mgsQXiiYQJgf1mS8vAMrnDk7PtYsQeSSOu+2t65lQAAA="
+      },
+      "motion": null,
+      "original": "ipfs://bafybeiduwn64rzffycwo7rzqdpwfnrrzigziyqoqmsg5ikatkmevy3pzv4/media",
+      "museum": null,
+      "arrival": true
+    },
+    {
+      "status": "owned",
+      "id": "ethereum:0x22b681ee8b64a576dadfff6426fab899c32842e3:15",
+      "chain": "ethereum",
+      "contract": "0x22b681ee8b64a576dadfff6426fab899c32842e3",
+      "tokenId": "15",
+      "title": "Become a meme",
+      "collection": "Searching the light ed.",
+      "artist": null,
+      "description": "One moment and you're no longer just a human.\nA legend is born from a bunch of simple pixels.\nWe hide behind memes, but it's there we truly feel alive. We choose the one which fits our face, our soul and our vibe. Then we shine.\nFree, unique and immortal.\nMeme is a lifestyle. Meme is the way.",
+      "editions": null,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-12-16",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0x22b681ee8b64a576dadfff6426fab899c32842e3/15"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0x22b681ee8b64a576dadfff6426fab899c32842e3/15"
+        ]
+      ],
+      "media": {
+        "src": "media/3fdd4d6bbd71.webp",
+        "w": 720,
+        "h": 720,
+        "thumb": "media/thumb/3fdd4d6bbd71.webp",
+        "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQBACdASoUABQAPu1mq0+ppaOiMBgIATAdiWNMAFwMicqX/pBBv9WwAAD+78SRnXcG0VNSLGV0oBDRe/uqEKi326MyPWbTy9xIp5P8dCESvIDWXBAAAAAA"
+      },
+      "motion": {
+        "src": "media/3fdd4d6bbd71.mp4"
+      },
+      "original": "ipfs://bafybeibvu4lb6yaisqdsl4gj64tmkxd47f7vp455gxemo7nfczfopdoadi/media",
+      "museum": null,
+      "arrival": true
+    },
     {
       "status": "owned",
       "id": "ethereum:0x6d1fa33eaee56dfe470c3da88311686ae4aeccb4:4",
