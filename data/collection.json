@@ -7,8 +7,45 @@
     "x": "levinlevin__"
   },
   "wallets": {},
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "works": [
+    {
+      "status": "owned",
+      "id": "ethereum:0x9bd2cf2cfd165e2cc26e11cc4f24a8b096a98aef:341",
+      "chain": "ethereum",
+      "contract": "0x9bd2cf2cfd165e2cc26e11cc4f24a8b096a98aef",
+      "tokenId": "341",
+      "title": "face value #341",
+      "collection": "face value",
+      "artist": null,
+      "description": "face value asks one question: do you value the art, or the potential profit?\n\ntoo often, art only becomes real once there's profit on the table. face value builds that question into the work.\n\n50% of all mint proceeds sit in one pool. for seven days after mint, any holder can secretly commit to burn their face for an equal share of the pool. do nothing, and the face stays theirs.\n\nevery burn lands at once. the fewer who burn, the larger each share. if too many burn, every share falls below the mint price.\n\ngreed is a choice, but so is conviction.",
+      "editions": 1,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-12-16",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0x9bd2cf2cfd165e2cc26e11cc4f24a8b096a98aef/341"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0x9bd2cf2cfd165e2cc26e11cc4f24a8b096a98aef/341"
+        ]
+      ],
+      "media": {
+        "src": "media/52d5e8b2ec91.webp",
+        "w": 1600,
+        "h": 1600,
+        "thumb": "media/thumb/52d5e8b2ec91.webp",
+        "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoUABQAPu1eqU4ppKOiMBgMATAdiWIAygAPV347BALEQqKjHwAA/vQyo+mxfuMupe8whY55FZ5UjJ1Z+wT1LVQo9vfkaHGLZxZ8tbqcwGfZK+4l8Ut9zOhWM0OPePrQDTI/Ae3AAkAgpdsRqKhiyw/8BtXG+eDuFqiANKAAAAA="
+      },
+      "motion": null,
+      "original": "ipfs://bafybeibaiakcrfi7xlmpaay7vwb3rv27rerahcmqdbo2q5cfem4yai34p4/media",
+      "museum": null,
+      "arrival": true
+    },
     {
       "status": "owned",
       "id": "ethereum:0x193bd13b95b24432f9945a3e1bff75c1a208580c:5",
