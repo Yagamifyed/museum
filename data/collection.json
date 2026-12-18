@@ -7,8 +7,45 @@
     "x": "levinlevin__"
   },
   "wallets": {},
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "works": [
+    {
+      "status": "owned",
+      "id": "ethereum:0xfe31322f43f69642020556d19a68dd5c8d27266e:2",
+      "chain": "ethereum",
+      "contract": "0xfe31322f43f69642020556d19a68dd5c8d27266e",
+      "tokenId": "2",
+      "title": "man in the mirror",
+      "collection": "the blue hour",
+      "artist": null,
+      "description": "",
+      "editions": 1,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-12-18",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0xfe31322f43f69642020556d19a68dd5c8d27266e/2"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0xfe31322f43f69642020556d19a68dd5c8d27266e/2"
+        ]
+      ],
+      "media": {
+        "src": "media/296a99d3f671.webp",
+        "w": 1206,
+        "h": 1600,
+        "thumb": "media/thumb/296a99d3f671.webp",
+        "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoPABQAPu1iqU2ppaOiMAgBMB2JbACdOUDZABO/92HZWFbD2k42EAAA/uxV1pMCYeRumRSPn8asUy2Gm/gjkr5e6xz656ioSMelxEdkXkE3hFJvH4WHSdjF/GJEJp44fx/oZ7a+m49P9DNxR9L9E/mAAAA="
+      },
+      "motion": null,
+      "original": "ipfs://bafybeib3xrq5tbxzbixuq3jg4pb2byxczadjf2pqkgrcin3yotoack3tqm/media",
+      "museum": null,
+      "arrival": true
+    },
     {
       "status": "owned",
       "id": "ethereum:0x9bd2cf2cfd165e2cc26e11cc4f24a8b096a98aef:341",
