@@ -3,6 +3,7 @@ const CHAINS = { tezos: 'Tezos', ethereum: 'Ethereum', solana: 'Solana', bitcoin
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dashes = (s) => esc(s).replace(/(\S+ --)(?=\s)/g, '<span class="keep">$1</span>'); // "--" is never split over two lines
 const pad = (n, l = 2) => String(n).padStart(l, '0');
 const short = (a) => (a && a.length > 16 ? `${a.slice(0, 6)}…${a.slice(-4)}` : a || '');
 const day = (d) => (d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '—');
@@ -62,12 +63,13 @@ function reveal(root = document) {
   for (const v of $$('video[data-autoplay]', root)) io.observe(v);
 }
 
+// on an artist's page the name is the title: under each work stands its edition instead
 function card(w) {
   return `<a class="card" href="${link(w)}" data-id="${esc(w.id)}">
     <div class="plate">${mediaEl(w)}</div>
     <div class="cap">
       <div class="cap-title">${esc(w.title)}</div>
-      <div class="cap-meta">${esc(by(w))}</div>
+      ${w.editions ? `<div class="cap-meta">${edition(w)}</div>` : ''}
     </div>
   </a>`;
 }
@@ -293,7 +295,7 @@ function renderMonth(no) {
       <span class="sheet-chain">${esc(monthLine(p))}</span>
       <h3 class="pick-name">${esc(p.name)}</h3>
       ${p.tagline ? `<p class="pick-tag">${esc(p.tagline)}</p>` : ''}
-      ${(p.noteParas?.length ? p.noteParas : p.note ? [p.note] : []).map((n) => `<p class="pick-note">${esc(n)}</p>`).join('')}
+      ${(p.noteParas?.length ? p.noteParas : p.note ? [p.note] : []).map((n) => `<p class="pick-note">${dashes(n)}</p>`).join('')}
       <dl class="facts">${facts.map(([k, v, c]) => `<dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${v}</dd>`).join('')}</dl>
       ${p.watch?.length ? `<div class="to-watch"><span class="quiet">Also worth a look</span><ol>${p.watch.map((w) =>
         `<li>${w.href ? `<a href="${esc(w.href)}" target="_blank" rel="noopener noreferrer">${esc(w.name)} ↗</a>` : esc(w.name)}</li>`).join('')}</ol></div>` : ''}
@@ -332,7 +334,7 @@ function renderText(t) {
   PAGE_TITLES.text = t.title;
   $('[data-text-title]').textContent = t.title;
   $('[data-text-body]').innerHTML = t.blocks?.length
-    ? t.blocks.map((b) => (b.h ? `<h2>${esc(b.h)}</h2>` : `<p${/^[‘“'"]/.test(b.p) ? ' class="hang"' : ''}>${esc(b.p)}</p>`)).join('') // an opening quote mark hangs in the margin
+    ? t.blocks.map((b) => (b.h ? `<h2>${esc(b.h)}</h2>` : `<p${/^[‘“'"]/.test(b.p) ? ' class="hang"' : ''}>${dashes(b.p)}</p>`)).join('') // an opening quote mark hangs in the margin
     : '<p class="quiet">Coming soon.</p>';
   document.title = `${data.profile.name} — ${t.title}`;
 }
@@ -367,6 +369,8 @@ function showPage(page) {
   state.page = page;
   for (const el of $$('[data-page]')) el.hidden = el.dataset.page !== page;
   walls.forEach(layoutWall); // a wall on a page that was hidden has no width until now
+  const here = { text: '#/philosophy', month: '#/artist-of-the-month' }[page];
+  for (const a of $$('.bar-links a')) a.getAttribute('href') === here ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   document.title = `${data.profile.name} — ${PAGE_TITLES[page]}`;
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -907,7 +911,7 @@ document.addEventListener('click', (e) => {
   else if (t.hasAttribute('data-play') && current) startShow();
   else if (t.hasAttribute('data-forget')) { forgetKey(); lockWatchlist(); toast('Locked'); }
   else if (t.hasAttribute('data-top')) { e.preventDefault(); window.scrollTo({ top: 0, behavior: glide }); }
-  else if (t.hasAttribute('data-about-link')) { e.preventDefault(); $('#about').scrollIntoView({ behavior: glide }); }
+  else if (t.hasAttribute('data-about-link')) { e.preventDefault(); $('#about').focus({ preventScroll: true }); $('#about').scrollIntoView({ behavior: glide }); }
 });
 
 $('[data-sheet-media]').addEventListener('click', (e) => { if (current && !swiped && e.target.closest('.sheet-art')) openZoom(current); });
@@ -1061,7 +1065,18 @@ window.addEventListener('hashchange', route);
 
 // ── boot ─────────────────────────────────────────────
 
-data = await (await fetch('data/collection.json', { cache: 'no-cache' })).json();
+// The page that was asked for shows at once, and About and the footer wait until the works are in, so
+// nothing jumps (see .loading in style.css). Both files are fetched together.
+const FIRST = { artist: 'artist', further: 'further', philosophy: 'text', 'artist-of-the-month': 'month', 'artist-of-the-week': 'month', watchlist: 'watchlist' };
+const first = FIRST[location.hash.split('/')[1]] || 'museum';
+for (const el of $$('[data-page]')) el.hidden = el.dataset.page !== first;
+document.body.classList.add('loading');
+if (first === 'artist') $('[data-artist-title]').textContent = decode(location.hash.split('/')[2] || '');
+if (first === 'text') $('[data-text-title]').textContent = 'Philosophy';
+const spotlight = fetch('data/spotlight.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
+
+data = await fetch('data/collection.json', { cache: 'no-cache' }).then((r) => r.json())
+  .catch((e) => { document.body.classList.remove('loading'); throw e; });
 works = data.works;
 further = works.filter((w) => w.further);
 museum = works.filter((w) => w.museum && !w.further).sort((a, b) => a.museum.rank - b.museum.rank);
@@ -1069,7 +1084,7 @@ museum = works.filter((w) => w.museum && !w.further).sort((a, b) => a.museum.ran
 arrivals = works.filter((w) => !w.museum && !w.further);
 order = museum;
 
-spot = await fetch('data/spotlight.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
+spot = await spotlight;
 spot = { months: spot?.months || spot?.weeks || [], posts: spot?.posts || [], texts: spot?.texts || [] }; // 'weeks' until the next sync
 
 renderAbout();
@@ -1079,6 +1094,7 @@ renderMonth(null);
 renderHeroLinks();
 reveal();
 route();
+document.body.classList.remove('loading');
 booted = true;
 
 export { works, order, further, arrivals };

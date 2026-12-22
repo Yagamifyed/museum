@@ -34,11 +34,12 @@
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="app.js">
 </head>
 <body>
   <header class="bar">
     <a class="wordmark" href="https://levinlevin.xyz/"><img class="mark-pfp" src="punk.png" width="50" height="50" alt=""><span data-name>LevinLevin</span></a>
-    <nav aria-label="More"><span class="bar-links" data-hero-links></span><a href="#about" data-about-link>About</a></nav>
+    <nav aria-label="More"><span class="bar-links" data-hero-links><a href="#/philosophy">Philosophy <span class="arrow">→</span></a><a href="#/artist-of-the-month">Artist of the Month <span class="arrow">→</span></a></span><a href="#about" data-about-link>About</a></nav>
   </header>
 
   <main>
@@ -126,7 +127,7 @@
     </div>
 
     <!-- ── shared ─────────────────────────────────── -->
-    <section class="block" id="about">
+    <section class="block" id="about" tabindex="-1">
       <div class="block-head">
         <h2>About</h2>
       </div>
