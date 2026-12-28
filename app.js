@@ -20,33 +20,74 @@ let data, works, museum, arrivals, order, further, spot;
 
 // ── media ────────────────────────────────────────────
 
-// sizes: how wide the image is shown, so the browser can pick the 720px thumb
-// or the full 1600px file. A blurred 20px stand-in sits underneath until it loads.
+// The sizes a picture comes in: 720, 1120 and 1600 px along its longer side. The
+// widths are worked out from the shape, so the browser picks the right file.
+function srcsetOf(m) {
+  const wide = (edge) => Math.round(Math.min(m.w, edge * Math.min(1, m.w / m.h)));
+  return [[m.thumb, wide(720)], m.mid && [m.mid, wide(1120)], [m.src, m.w]].filter(Boolean).map(([u, n]) => `${esc(u)} ${n}w`).join(', ');
+}
+
+// sizes: how wide the image is shown (the wall sets the exact width, see layoutWall).
+// A blurred 20px stand-in sits underneath until it loads. A moving work is the same
+// still with its video laid over it, so there is always a picture, whatever the video does.
 function mediaEl(w, { eager = false, first = false, sizes = '(max-width: 720px) 50vw, 25vw' } = {}) {
   const cls = w.pixelated ? ' class="pixelated"' : '';
   const lqip = w.media.lqip ? `<img class="lqip" src="${esc(w.media.lqip)}" alt="" aria-hidden="true">` : '';
-  if (w.motion?.src) {
-    return `${lqip}<video${cls} src="${esc(w.motion.src)}" poster="${esc(w.media.thumb || w.media.src)}" muted loop playsinline preload="none" data-autoplay aria-label="${esc(w.title)}"></video>`;
-  }
   const size = w.media.w && w.media.h ? ` width="${w.media.w}" height="${w.media.h}"` : '';
-  const srcset = w.media.thumb ? ` srcset="${esc(w.media.thumb)} 720w, ${esc(w.media.src)} ${w.media.w || 1600}w" sizes="${sizes}"` : '';
-  return `${lqip}<img${cls} src="${esc(w.media.src)}"${srcset} alt="${esc(w.title)}"${size} loading="${eager ? 'eager' : 'lazy'}"${first ? ' fetchpriority="high"' : ''} decoding="async">`;
+  const srcset = w.media.thumb && size ? ` srcset="${srcsetOf(w.media)}" sizes="${sizes}"` : '';
+  const still = `<img${cls} src="${esc(w.media.src)}"${srcset} alt="${esc(w.title)}"${size} loading="${eager ? 'eager' : 'lazy'}"${first ? ' fetchpriority="high"' : ''} decoding="async">`;
+  const video = w.motion?.src && !reduceMotion
+    ? `<video${cls} data-src="${esc(w.motion.thumb || w.motion.src)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : '';
+  return lqip + still + video;
 }
 
-// moving works play only while on screen, and not at all for people who have
-// asked their device for less motion (they see the still)
+// Moving works play only while on screen, and not at all for people who have asked
+// their device for less motion (they see the still). A video is loaded when it comes
+// near and let go again when it is far away: Safari can blank videos when many are held.
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const glide = reduceMotion ? 'auto' : 'smooth'; // for scrolls the visitor asked for
 const io = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    const v = e.target;
-    if (e.isIntersecting && !reduceMotion) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  for (const { target: v, isIntersecting } of entries) {
+    if (!isIntersecting || !sheet.hidden) { v.pause(); continue; }
+    if (!v.hasAttribute('src') || v.error) v.src = v.dataset.src;
+    v.play().catch(() => {});
   }
-}, { rootMargin: '160px' });
+}, { rootMargin: '100px' });
+const far = new IntersectionObserver((entries) => {
+  for (const { target: v, isIntersecting } of entries) {
+    if (isIntersecting || !v.hasAttribute('src')) continue;
+    v.classList.remove('on');
+    v.removeAttribute('src');
+    v.load(); // frees the player and its memory
+  }
+}, { rootMargin: '150% 0px' });
+
+function watch(v) {
+  if (v.dataset.watched) return;
+  v.dataset.watched = '1';
+  v.muted = true;
+  v.addEventListener('playing', () => v.classList.add('on'));
+  v.addEventListener('error', () => v.classList.remove('on')); // the still shows; tried again when it next comes on screen
+  io.observe(v);
+  far.observe(v);
+}
+
+// the wall rests while a work's details cover it
+function restWall(rest) {
+  for (const v of $$('video[data-watched]')) {
+    if (rest) v.pause(); else { io.unobserve(v); io.observe(v); }
+  }
+}
 
 function reveal(root = document) {
-  for (const el of $$('.plate img:not(.ready):not(.lqip), .frame img:not(.ready):not(.lqip), .work > img:not(.ready):not(.lqip), .plate video:not(.ready), .frame video:not(.ready), .work > video:not(.ready)', root)) {
-    const done = () => el.classList.add('ready');
+  for (const el of $$(':is(.plate, .frame, .work) > img:not(.ready):not(.lqip)', root)) {
+    if (el.dataset.waiting) continue;
+    el.dataset.waiting = '1';
+    const done = () => {
+      el.classList.add('ready');
+      const soft = el.parentElement?.querySelector(':scope > .lqip');
+      if (soft) setTimeout(() => soft.remove(), 1000); // faded out by then; a blur kept for every work slows scrolling
+    };
     // a load that fails (a dropped connection on a phone) is tried once more; if that
     // fails too, the blurred preview stays rather than the browser's broken-image icon
     const retry = () => {
@@ -57,30 +98,9 @@ function reveal(root = document) {
         if (el.getAttribute('src')) el.src = again(el.getAttribute('src'));
       }, 1500);
     };
-    if (el.tagName === 'IMG') { el.complete && el.naturalWidth ? done() : (el.onload = done, el.onerror = retry); }
-    else if (!el.dataset.waiting) { el.dataset.waiting = '1'; revealVideo(el, done); }
+    if (el.complete && el.naturalWidth) done(); else { el.onload = done; el.onerror = retry; }
   }
-  for (const v of $$('video[data-autoplay]', root)) io.observe(v);
-}
-
-// a moving work: the blurred preview stays until its still or its first frame is
-// there. Either file is tried once more when it fails, like the images above.
-function revealVideo(v, done) {
-  const again = (u) => `${u}${u.includes('?') ? '&' : '?'}r=1`;
-  v.addEventListener('loadeddata', done, { once: true });
-  v.addEventListener('error', () => setTimeout(() => {
-    v.src = again(v.getAttribute('src'));
-    if (v.dataset.autoplay !== undefined) { io.unobserve(v); io.observe(v); } // plays again if it is on screen
-  }, 1500), { once: true });
-  const poster = v.getAttribute('poster');
-  if (!poster) return;
-  const still = (url, last) => {
-    const im = new Image();
-    im.onload = () => { if (last) v.poster = url; done(); };
-    if (!last) im.onerror = () => setTimeout(still, 1500, again(url), true);
-    im.src = url;
-  };
-  still(poster, false);
+  $$('video[data-src]', root).forEach(watch);
 }
 
 // on an artist's page the name is the title: under each work stands its edition instead
@@ -212,6 +232,9 @@ function layoutWall(wall) {
     if (i === 0 && W >= 720 && firstRoom > 200) cap = Math.min(cap, firstRoom);
     // on a phone every work fills the width, even a tall one taller than the screen (user, 17 Nov 2026)
     if (W >= 720 && (W - gaps) / sum > cap) div.style.maxWidth = `${Math.round(cap * sum + gaps)}px`; // too few works to fill it: hang centred
+    // the exact width of each work, so the browser fetches no larger a file than it shows
+    const rowW = Math.min(W, parseFloat(div.style.maxWidth) || W) - gaps;
+    for (const el of items) el.querySelector('img[srcset]')?.setAttribute('sizes', `${Math.ceil((Number(el.dataset.ar) / sum) * rowW)}px`);
     if (!room) return [div];
     const h = Object.assign(document.createElement('h2'), { className: 'room', textContent: room });
     return [h, div];
@@ -722,6 +745,7 @@ function openSheet(w) {
     <div class="links">${links.map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join('')}${w.arrival ? '' : '<button type="button" data-share>Share</button>'}</div>`;
 
   sheet.hidden = false;
+  if (opening) restWall(true);
   sheet.scrollTop = 0; // on a phone the details scroll: start each work at its top
   document.body.classList.add('locked');
   document.title = `${w.title} — ${data.profile.name}`;
@@ -748,6 +772,7 @@ function closeSheet({ morph = false } = {}) {
     closeZoom(true);
     endShow();
     sheet.hidden = true;
+    restWall(false);
     sheet.classList.remove('still');
     for (const el of $$('body > header, body > main, body > footer')) el.inert = false;
     $('[data-sheet-media]').innerHTML = '';
@@ -760,7 +785,7 @@ function closeSheet({ morph = false } = {}) {
     if (r.bottom < 60 || r.top > innerHeight) t.scrollIntoView({ block: 'center', behavior: 'instant' });
     t.focus({ preventScroll: true });
     if (w !== opened) { t.classList.remove('seen'); void t.offsetWidth; t.classList.add('seen'); setTimeout(() => t.classList.remove('seen'), 1700); }
-    return t.querySelector(':scope > img:not(.lqip), :scope > video');
+    return t.querySelector(':scope > img:not(.lqip)');
   };
   if (morph) transition($('.sheet-art'), close); else close();
 }
@@ -798,18 +823,20 @@ function flush() {
 function transition(from, change) {
   if (!canMorph) return change();
   flush();
-  if (from) from.style.viewTransitionName = 'work';
+  // the still moves; its video would stay behind, so it is hidden meanwhile
+  const held = (el, on) => el?.closest('.work, .plate')?.classList.toggle('held', on);
+  if (from) { from.style.viewTransitionName = 'work'; held(from, true); }
   let to = null;
   pending = () => {
-    if (from) from.style.viewTransitionName = '';
+    if (from) { from.style.viewTransitionName = ''; held(from, false); }
     to = change();
-    if (to && from) to.style.viewTransitionName = 'work';
+    if (to && from) { to.style.viewTransitionName = 'work'; held(to, true); }
   };
   // the browser pictures the new state once its images are decoded (a quarter
   // of a second at most), so the work never morphs into an empty frame
   const t = document.startViewTransition(() => { flush(); return decoded(to); });
   t.ready.catch(() => {}); // skipped by a quicker click: the change is made all the same
-  t.finished.finally(() => { if (to) to.style.viewTransitionName = ''; });
+  t.finished.finally(() => { if (to) { to.style.viewTransitionName = ''; held(to, false); } });
 }
 
 function decoded(el) {
@@ -820,7 +847,7 @@ function decoded(el) {
 // open from the wall: grow out of the tile when it's on screen
 function openFromWall(w) {
   const t = sheet.hidden && onPage(w);
-  const m = t?.querySelector(':scope > img:not(.lqip), :scope > video');
+  const m = t?.querySelector(':scope > img:not(.lqip)');
   const r = t?.getBoundingClientRect();
   if (!m || r.bottom < 0 || r.top > innerHeight) return openSheet(w);
   transition(m, () => {
