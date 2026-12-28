@@ -7,8 +7,45 @@
     "x": "levinlevin__"
   },
   "wallets": {},
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "works": [
+    {
+      "status": "owned",
+      "id": "ethereum:0x1e95c66c1907dd0e37600e9c2fea346e0e7126c2:6",
+      "chain": "ethereum",
+      "contract": "0x1e95c66c1907dd0e37600e9c2fea346e0e7126c2",
+      "tokenId": "6",
+      "title": "Truman #6",
+      "collection": "The True Man Show",
+      "artist": null,
+      "description": "acrylic on canvas, 65*95, 2026\n\nI AM TRUMAN\nawakened from the nightmare of the cage, inside a geometry of a prison that stretches as vast as the sky.",
+      "editions": 1,
+      "owned": 1,
+      "minted": null,
+      "acquired": "2026-12-27",
+      "interactive": null,
+      "links": [
+        [
+          "OpenSea",
+          "https://opensea.io/item/ethereum/0x1e95c66c1907dd0e37600e9c2fea346e0e7126c2/6"
+        ],
+        [
+          "Etherscan",
+          "https://etherscan.io/nft/0x1e95c66c1907dd0e37600e9c2fea346e0e7126c2/6"
+        ]
+      ],
+      "media": {
+        "src": "media/38b8f0a4bfb1.webp",
+        "w": 1600,
+        "h": 1094,
+        "thumb": "media/thumb/38b8f0a4bfb1.webp",
+        "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JZAC7AB5W9ZHY7YdPrjMAAP7Tm5xv6Fn/txrKSfki2utvSFypd5znWVN4uKdo2fCbjKAsFa1LdHRY3X0HTb4FqE2z17n2PInFkivoQjFeZ+RFbLhCjFlWlJlkXBG6OmkgvyCrO9GB9m58d5+12ru8EbAAAA=="
+      },
+      "motion": null,
+      "original": "ipfs://QmSmZpwyy7bZVuhNpiFjU5co52fGEYhYPcJgLM49Hx8ima",
+      "museum": null,
+      "arrival": true
+    },
     {
       "status": "owned",
       "id": "ethereum:0x193bd13b95b24432f9945a3e1bff75c1a208580c:14",

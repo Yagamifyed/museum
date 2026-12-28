@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-17",
+ "updated": "2026-12-28",
  "months": [
   {
    "no": 1,
@@ -66,11 +66,12 @@
      "url": "https://opensea.io/item/ethereum/0x1e95c66c1907dd0e37600e9c2fea346e0e7126c2/6",
      "venue": "OpenSea",
      "notes": [],
-     "workId": null,
+     "workId": "ethereum:0x1e95c66c1907dd0e37600e9c2fea346e0e7126c2:6",
      "image": {
-      "src": "media/spotlight/94640e32210e.webp",
+      "src": "media/38b8f0a4bfb1.webp",
+      "thumb": "media/thumb/38b8f0a4bfb1.webp",
       "w": 1600,
-      "h": 1095,
+      "h": 1094,
       "pixelated": false
      }
     },
