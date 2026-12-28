@@ -58,9 +58,29 @@ function reveal(root = document) {
       }, 1500);
     };
     if (el.tagName === 'IMG') { el.complete && el.naturalWidth ? done() : (el.onload = done, el.onerror = retry); }
-    else done();
+    else if (!el.dataset.waiting) { el.dataset.waiting = '1'; revealVideo(el, done); }
   }
   for (const v of $$('video[data-autoplay]', root)) io.observe(v);
+}
+
+// a moving work: the blurred preview stays until its still or its first frame is
+// there. Either file is tried once more when it fails, like the images above.
+function revealVideo(v, done) {
+  const again = (u) => `${u}${u.includes('?') ? '&' : '?'}r=1`;
+  v.addEventListener('loadeddata', done, { once: true });
+  v.addEventListener('error', () => setTimeout(() => {
+    v.src = again(v.getAttribute('src'));
+    if (v.dataset.autoplay !== undefined) { io.unobserve(v); io.observe(v); } // plays again if it is on screen
+  }, 1500), { once: true });
+  const poster = v.getAttribute('poster');
+  if (!poster) return;
+  const still = (url, last) => {
+    const im = new Image();
+    im.onload = () => { if (last) v.poster = url; done(); };
+    if (!last) im.onerror = () => setTimeout(still, 1500, again(url), true);
+    im.src = url;
+  };
+  still(poster, false);
 }
 
 // on an artist's page the name is the title: under each work stands its edition instead
