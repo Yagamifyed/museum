@@ -7,8 +7,46 @@
     "x": "levinlevin__"
   },
   "wallets": {},
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "works": [
+    {
+      "status": "owned",
+      "id": "tezos:KT1ARGCtwUgLPMKpFyvsspfKadGQjE6NxqRY:16",
+      "chain": "tezos",
+      "contract": "KT1ARGCtwUgLPMKpFyvsspfKadGQjE6NxqRY",
+      "tokenId": "16",
+      "title": "Many Thanks",
+      "collection": "Events & OE",
+      "artist": "CSM ",
+      "description": "A small token of thanks...\nMinted with gratitude 🤍",
+      "editions": 100,
+      "owned": 1,
+      "minted": "2026-12-30",
+      "acquired": "2026-12-30",
+      "interactive": null,
+      "links": [
+        [
+          "objkt",
+          "https://objkt.com/tokens/KT1ARGCtwUgLPMKpFyvsspfKadGQjE6NxqRY/16"
+        ],
+        [
+          "TzKT",
+          "https://tzkt.io/KT1ARGCtwUgLPMKpFyvsspfKadGQjE6NxqRY/tokens/16"
+        ]
+      ],
+      "media": {
+        "src": "media/0374450e579e.webp",
+        "w": 1600,
+        "h": 900,
+        "thumb": "media/thumb/0374450e579e.webp",
+        "mid": "media/mid/0374450e579e.webp",
+        "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoUAAsAPu1krU2ppaSiMAgBMB2JQBdgA4YdX5d/uWVgAAD9315DUnl1NF3leV6YbOqdDGWK3fL2Xo9oKVZ/jUicq9Piv3S5hpWckEkAuRRZvuvPGdBgAA=="
+      },
+      "motion": null,
+      "original": "ipfs://bafybeifgub5ficfw2rltfpc5yok7k4zbsoy7d4kfl4xitejswmpoel2qti",
+      "museum": null,
+      "arrival": true
+    },
     {
       "status": "owned",
       "id": "ethereum:0xd7c3342ea89dc618df45eb5871181b00f8f87cc6:19",
