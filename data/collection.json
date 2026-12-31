@@ -7,8 +7,46 @@
     "x": "levinlevin__"
   },
   "wallets": {},
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "works": [
+    {
+      "status": "owned",
+      "id": "tezos:KT1XaCf6gkjFnKg3QmPfn6gep53moMvjkj1E:54318",
+      "chain": "tezos",
+      "contract": "KT1XaCf6gkjFnKg3QmPfn6gep53moMvjkj1E",
+      "tokenId": "54318",
+      "title": "Too Many Flowers",
+      "collection": null,
+      "artist": "Betty Najafi",
+      "description": "Happy New Year! ☆\n\nA little gift for the wonderful people who collected my work this year.\nThank you for believing in my art, supporting my journey, and being part of it.\nI'm truly grateful to have you here. ❤️\nWith love,\nBetty Najafi\n\nAcrylic on Canvas, 2025, '𝙏𝙤𝙤 𝙈𝙖𝙣𝙮 𝙁𝙡𝙤𝙬𝙚𝙧𝙨 '",
+      "editions": 400,
+      "owned": 1,
+      "minted": "2026-12-31",
+      "acquired": "2026-12-31",
+      "interactive": null,
+      "links": [
+        [
+          "objkt",
+          "https://objkt.com/tokens/KT1XaCf6gkjFnKg3QmPfn6gep53moMvjkj1E/54318"
+        ],
+        [
+          "TzKT",
+          "https://tzkt.io/KT1XaCf6gkjFnKg3QmPfn6gep53moMvjkj1E/tokens/54318"
+        ]
+      ],
+      "media": {
+        "src": "media/69b0ec5c8304.webp",
+        "w": 1114,
+        "h": 1600,
+        "thumb": "media/thumb/69b0ec5c8304.webp",
+        "mid": "media/mid/69b0ec5c8304.webp",
+        "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoOABQAPu1iqU2ppaOiMAgBMB2JZAC7MoACCEPm0trQmAgAzWymxWI0HpV3tDdlfpoNLn0+6HuIQ3ctXKYH38Ftmyx4S2Snr0XPTLvno6NKRKj3WZx1cfU+5fCVSUHA5i+7e65tz5iiH9wfTVn4ol3uc9wnAAAA"
+      },
+      "motion": null,
+      "original": "ipfs://bafybeiaz53235ldj25f7kctpcavyx2echdz47n4x4v3m27o3awvwcv4r44",
+      "museum": null,
+      "arrival": true
+    },
     {
       "status": "owned",
       "id": "tezos:KT1ARGCtwUgLPMKpFyvsspfKadGQjE6NxqRY:16",
